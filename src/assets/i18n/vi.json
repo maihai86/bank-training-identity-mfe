@@ -1,0 +1,161 @@
+{
+  "app": {
+    "name": "VietDigiBank",
+    "loading": "Đang tải..."
+  },
+  "auth": {
+    "login": {
+      "title": "Đăng nhập",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "submit": "Đăng nhập",
+      "loading": "Đang đăng nhập...",
+      "forgotPassword": "Quên mật khẩu?",
+      "register": "Đăng ký tài khoản",
+      "errors": {
+        "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+        "accountLocked": "Tài khoản bị khóa. Vui lòng liên hệ hỗ trợ.",
+        "tooManyAttempts": "Quá nhiều lần thử. Vui lòng thử lại sau {minutes} phút."
+      }
+    },
+    "mfa": {
+      "title": "Xác thực hai yếu tố",
+      "enterCode": "Nhập mã xác thực",
+      "totp": {
+        "instructions": "Nhập mã 6 chữ số từ ứng dụng Authenticator.",
+        "placeholder": "000000"
+      },
+      "sms": {
+        "instructions": "Mã OTP đã được gửi đến {phone}.",
+        "resend": "Gửi lại mã",
+        "countdown": "Gửi lại sau {seconds}s"
+      }
+    },
+    "register": {
+      "title": "Đăng ký tài khoản",
+      "steps": {
+        "personalInfo": "Thông tin cá nhân",
+        "contactInfo": "Thông tin liên hệ",
+        "credentials": "Tạo mật khẩu"
+      },
+      "fields": {
+        "firstName": "Họ",
+        "lastName": "Tên",
+        "dateOfBirth": "Ngày sinh",
+        "email": "Email",
+        "phoneNumber": "Số điện thoại",
+        "password": "Mật khẩu",
+        "confirmPassword": "Xác nhận mật khẩu"
+      },
+      "errors": {
+        "emailExists": "Email này đã được sử dụng.",
+        "phoneExists": "Số điện thoại này đã được sử dụng.",
+        "passwordMismatch": "Mật khẩu không khớp."
+      }
+    },
+    "resetPassword": {
+      "title": "Đặt lại mật khẩu",
+      "identifier": "Email hoặc số điện thoại",
+      "sendOtp": "Gửi mã OTP",
+      "newPassword": "Mật khẩu mới",
+      "confirmNewPassword": "Xác nhận mật khẩu mới",
+      "submit": "Đặt lại mật khẩu",
+      "success": "Mật khẩu đã được đặt lại thành công."
+    }
+  },
+  "kyc": {
+    "title": "Xác minh danh tính",
+    "steps": {
+      "document": "Tài liệu",
+      "liveness": "Khuôn mặt",
+      "review": "Kiểm tra",
+      "result": "Kết quả"
+    },
+    "document": {
+      "title": "Tải lên tài liệu",
+      "subtitle": "Chọn loại giấy tờ và tải ảnh lên.",
+      "types": {
+        "cccd": "Căn cước công dân",
+        "passport": "Hộ chiếu"
+      },
+      "front": "Mặt trước",
+      "back": "Mặt sau",
+      "infoPage": "Trang thông tin",
+      "clickToUpload": "Nhấp để chọn ảnh",
+      "submit": "Tiếp theo →",
+      "processing": "Đang xử lý..."
+    },
+    "liveness": {
+      "title": "Xác minh khuôn mặt",
+      "subtitle": "Nhìn thẳng vào camera theo hướng dẫn.",
+      "start": "Bắt đầu xác minh",
+      "running": "Nhìn thẳng vào camera...",
+      "retry": "Thử lại",
+      "unsupported": "Camera không khả dụng trên thiết bị này.",
+      "errors": {
+        "failed": "Xác minh thất bại. Vui lòng thử lại."
+      }
+    },
+    "result": {
+      "approved": {
+        "title": "Xác minh thành công!",
+        "description": "Tài khoản của bạn đã được xác minh đầy đủ."
+      },
+      "pending": {
+        "title": "Đang xem xét",
+        "description": "Hồ sơ của bạn đang được kiểm tra thủ công. Thường trong vòng 24 giờ làm việc."
+      },
+      "rejected": {
+        "title": "Xác minh chưa thành công",
+        "retry": "Thử lại"
+      }
+    }
+  },
+  "mfaSetup": {
+    "title": "Thiết lập xác thực 2 bước",
+    "methods": {
+      "totp": {
+        "name": "Ứng dụng Authenticator",
+        "description": "Google Authenticator, Authy... (khuyên dùng)"
+      },
+      "sms": {
+        "name": "SMS OTP",
+        "description": "Nhận mã qua tin nhắn điện thoại"
+      }
+    }
+  },
+  "devices": {
+    "title": "Thiết bị tin cậy",
+    "description": "Các thiết bị này có thể đăng nhập mà không cần xác thực 2 bước.",
+    "revoke": "Thu hồi",
+    "revokeAll": "Thu hồi tất cả",
+    "currentDevice": "Thiết bị này",
+    "empty": "Chưa có thiết bị tin cậy nào."
+  },
+  "sessions": {
+    "title": "Phiên đăng nhập",
+    "description": "Xem và quản lý tất cả các phiên đăng nhập đang hoạt động.",
+    "terminate": "Kết thúc",
+    "terminateAll": "Kết thúc tất cả",
+    "currentSession": "Phiên này",
+    "lastActivity": "Hoạt động lần cuối",
+    "empty": "Không có phiên đăng nhập nào."
+  },
+  "common": {
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "retry": "Thử lại",
+    "loading": "Đang xử lý...",
+    "toDashboard": "Về trang chủ →",
+    "next": "Tiếp theo →",
+    "previous": "← Trước",
+    "submit": "Xác nhận",
+    "close": "Đóng",
+    "errors": {
+      "network": "Lỗi kết nối mạng. Vui lòng thử lại.",
+      "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
+      "sessionExpired": "Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <!-- Card background -->
+  <rect width="400" height="250" rx="12" fill="#F4F5F7"/>
+  <rect x="1" y="1" width="398" height="248" rx="11" stroke="#DFE1E6" stroke-width="2"/>
+
+  <!-- Card header stripe -->
+  <rect width="400" height="60" rx="12" fill="#0052CC" opacity="0.08"/>
+  <rect y="48" width="400" height="12" fill="#0052CC" opacity="0.08"/>
+
+  <!-- Chip placeholder -->
+  <rect x="24" y="24" width="44" height="34" rx="4" fill="#0052CC" opacity="0.15"/>
+  <rect x="24" y="24" width="44" height="34" rx="4" stroke="#0052CC" stroke-width="1.5" opacity="0.3"/>
+  <!-- Chip lines -->
+  <line x1="36" y1="24" x2="36" y2="58" stroke="#0052CC" stroke-width="1" opacity="0.3"/>
+  <line x1="48" y1="24" x2="48" y2="58" stroke="#0052CC" stroke-width="1" opacity="0.3"/>
+  <line x1="60" y1="24" x2="60" y2="58" stroke="#0052CC" stroke-width="1" opacity="0.3"/>
+  <line x1="24" y1="36" x2="68" y2="36" stroke="#0052CC" stroke-width="1" opacity="0.3"/>
+  <line x1="24" y1="46" x2="68" y2="46" stroke="#0052CC" stroke-width="1" opacity="0.3"/>
+
+  <!-- Photo placeholder -->
+  <rect x="24" y="76" width="80" height="100" rx="6" fill="#DFE1E6"/>
+  <circle cx="64" cy="108" r="20" fill="#B3BAC5"/>
+  <ellipse cx="64" cy="148" rx="28" ry="18" fill="#B3BAC5"/>
+
+  <!-- Text lines -->
+  <rect x="120" y="80" width="180" height="10" rx="3" fill="#DFE1E6"/>
+  <rect x="120" y="100" width="140" height="8" rx="3" fill="#DFE1E6"/>
+  <rect x="120" y="118" width="160" height="8" rx="3" fill="#DFE1E6"/>
+  <rect x="120" y="136" width="120" height="8" rx="3" fill="#DFE1E6"/>
+  <rect x="120" y="154" width="100" height="8" rx="3" fill="#DFE1E6"/>
+
+  <!-- Card number -->
+  <rect x="24" y="192" width="352" height="12" rx="3" fill="#DFE1E6"/>
+
+  <!-- Upload icon center overlay -->
+  <circle cx="200" cy="125" r="36" fill="white" opacity="0.8"/>
+  <text x="200" y="135" font-family="system-ui" font-size="28" text-anchor="middle" fill="#0052CC" opacity="0.6">📷</text>
+</svg>

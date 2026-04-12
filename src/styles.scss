@@ -1,0 +1,150 @@
+// ─── Angular Material Theme (M3) ──────────────────────────────────────────────
+@use '@angular/material' as mat;
+
+// VietDigiBank theme — azure (blue) primary, green tertiary, light mode
+$vdb-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$green-palette,
+  ),
+  typography: (
+    plain-family: "'Inter', sans-serif",
+    brand-family: "'Inter', sans-serif",
+  ),
+  density: (
+    scale: 0,
+  ),
+));
+
+:root {
+  @include mat.all-component-themes($vdb-theme);
+}
+
+// ─── Design Tokens ────────────────────────────────────────────────────────────
+:root {
+  // Colors
+  --color-primary-50:  #e3f0ff;
+  --color-primary-100: #b3d1ff;
+  --color-primary-500: #0052cc;
+  --color-primary-700: #003fa3;
+  --color-primary-900: #002570;
+
+  --color-neutral-0:   #ffffff;
+  --color-neutral-50:  #f4f5f7;
+  --color-neutral-100: #dfe1e6;
+  --color-neutral-200: #c1c7d0;
+  --color-neutral-400: #97a0af;
+  --color-neutral-600: #6b778c;
+  --color-neutral-800: #42526e;
+  --color-neutral-900: #172b4d;
+
+  --color-success:     #00875a;
+  --color-success-bg:  #e3fcef;
+  --color-warning:     #ff8b00;
+  --color-warning-bg:  #fff0b3;
+  --color-error:       #de350b;
+  --color-error-bg:    #ffebe6;
+  --color-info:        #0065ff;
+  --color-info-bg:     #deebff;
+
+  // Spacing (4px grid)
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  // Typography
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+
+  // Border radius
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  // Shadows
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+
+  // Transitions
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+// ─── Global Resets ────────────────────────────────────────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--color-neutral-900);
+  background: var(--color-neutral-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+// ─── Auth Page Layout ─────────────────────────────────────────────────────────
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+}
+
+.auth-card {
+  background: var(--color-neutral-0);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-8);
+  width: 100%;
+  max-width: 440px;
+}
+
+// ─── Utility Classes ──────────────────────────────────────────────────────────
+.text-error   { color: var(--color-error); }
+.text-success { color: var(--color-success); }
+.text-muted   { color: var(--color-neutral-600); }
+.text-center  { text-align: center; }
+
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+
+.full-width { width: 100%; }
+
+// ─── Skeleton Loader ──────────────────────────────────────────────────────────
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.skeleton {
+  background: var(--color-neutral-100);
+  border-radius: var(--radius-sm);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}

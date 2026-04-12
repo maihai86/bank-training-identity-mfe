@@ -1,0 +1,86 @@
+# Angular
+dist/
+.angular/
+.angular.cache/
+out-tsc/
+*.d.ts
+*.js.map
+*.js
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# Testing
+coverage/
+.nyc_output/
+karma.conf.js.bak
+.karma.js
+
+# Build outputs
+build/
+dist/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+.env.production.local
+.env.development.local
+.env.test.local
+src/environments/environment.local.ts
+src/environments/environment.*.local.ts
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*.backup
+*~
+.#*
+
+# IDE settings (optional to exclude, but recommended)
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+.auth/
+
+# Karma/Jasmine
+.karma/
+SINGLE_RUN_RESULT.xml
+
+# Misc
+.git/
+.gitkeep

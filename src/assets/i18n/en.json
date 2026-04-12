@@ -1,0 +1,161 @@
+{
+  "app": {
+    "name": "VietDigiBank",
+    "loading": "Loading..."
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign In",
+      "loading": "Signing in...",
+      "forgotPassword": "Forgot password?",
+      "register": "Create an account",
+      "errors": {
+        "invalidCredentials": "Invalid email or password.",
+        "accountLocked": "Your account is locked. Please contact support.",
+        "tooManyAttempts": "Too many attempts. Please try again in {minutes} minutes."
+      }
+    },
+    "mfa": {
+      "title": "Two-Factor Authentication",
+      "enterCode": "Enter verification code",
+      "totp": {
+        "instructions": "Enter the 6-digit code from your Authenticator app.",
+        "placeholder": "000000"
+      },
+      "sms": {
+        "instructions": "An OTP has been sent to {phone}.",
+        "resend": "Resend code",
+        "countdown": "Resend in {seconds}s"
+      }
+    },
+    "register": {
+      "title": "Create Account",
+      "steps": {
+        "personalInfo": "Personal Info",
+        "contactInfo": "Contact Info",
+        "credentials": "Set Password"
+      },
+      "fields": {
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "dateOfBirth": "Date of Birth",
+        "email": "Email",
+        "phoneNumber": "Phone Number",
+        "password": "Password",
+        "confirmPassword": "Confirm Password"
+      },
+      "errors": {
+        "emailExists": "This email is already in use.",
+        "phoneExists": "This phone number is already in use.",
+        "passwordMismatch": "Passwords do not match."
+      }
+    },
+    "resetPassword": {
+      "title": "Reset Password",
+      "identifier": "Email or phone number",
+      "sendOtp": "Send OTP",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password",
+      "submit": "Reset Password",
+      "success": "Your password has been reset successfully."
+    }
+  },
+  "kyc": {
+    "title": "Identity Verification",
+    "steps": {
+      "document": "Document",
+      "liveness": "Face Check",
+      "review": "Review",
+      "result": "Result"
+    },
+    "document": {
+      "title": "Upload Document",
+      "subtitle": "Select your document type and upload photos.",
+      "types": {
+        "cccd": "National ID Card",
+        "passport": "Passport"
+      },
+      "front": "Front Side",
+      "back": "Back Side",
+      "infoPage": "Information Page",
+      "clickToUpload": "Click to select image",
+      "submit": "Next →",
+      "processing": "Processing..."
+    },
+    "liveness": {
+      "title": "Face Verification",
+      "subtitle": "Look straight at the camera and follow the instructions.",
+      "start": "Start verification",
+      "running": "Look straight at the camera...",
+      "retry": "Try again",
+      "unsupported": "Camera is not available on this device.",
+      "errors": {
+        "failed": "Verification failed. Please try again."
+      }
+    },
+    "result": {
+      "approved": {
+        "title": "Verification Successful!",
+        "description": "Your account has been fully verified."
+      },
+      "pending": {
+        "title": "Under Review",
+        "description": "Your documents are being reviewed manually. This usually takes up to 24 business hours."
+      },
+      "rejected": {
+        "title": "Verification Unsuccessful",
+        "retry": "Try Again"
+      }
+    }
+  },
+  "mfaSetup": {
+    "title": "Set Up Two-Factor Authentication",
+    "methods": {
+      "totp": {
+        "name": "Authenticator App",
+        "description": "Google Authenticator, Authy... (recommended)"
+      },
+      "sms": {
+        "name": "SMS OTP",
+        "description": "Receive codes via text message"
+      }
+    }
+  },
+  "devices": {
+    "title": "Trusted Devices",
+    "description": "These devices can sign in without two-factor authentication.",
+    "revoke": "Revoke",
+    "revokeAll": "Revoke All",
+    "currentDevice": "This device",
+    "empty": "No trusted devices found."
+  },
+  "sessions": {
+    "title": "Active Sessions",
+    "description": "View and manage all your active sign-in sessions.",
+    "terminate": "Terminate",
+    "terminateAll": "Terminate All",
+    "currentSession": "Current session",
+    "lastActivity": "Last activity",
+    "empty": "No active sessions found."
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "retry": "Try Again",
+    "loading": "Processing...",
+    "toDashboard": "Go to Dashboard →",
+    "next": "Next →",
+    "previous": "← Previous",
+    "submit": "Submit",
+    "close": "Close",
+    "errors": {
+      "network": "Network error. Please try again.",
+      "unknown": "An error occurred. Please try again.",
+      "sessionExpired": "Your session has expired. Please sign in again."
+    }
+  }
+}
