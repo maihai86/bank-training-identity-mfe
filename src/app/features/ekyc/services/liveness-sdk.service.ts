@@ -11,10 +11,10 @@ export class LivenessSdkService {
    * Starts an interactive liveness check session.
    * Resolves with a result token to send to the backend.
    */
-  async startSession(sessionToken: string): Promise<string> {
+  async startSession(_sessionToken: string): Promise<string> {
     // TODO: Replace with actual Azure AI Face SDK call
     // Example: return await AzureFaceLiveness.start({ sessionToken });
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       // Stub — will be replaced with vendor SDK integration
       console.warn('[LivenessSdkService] Liveness SDK not yet integrated. Using stub.');
       setTimeout(() => resolve(`stub-result-token-${Date.now()}`), 2000);

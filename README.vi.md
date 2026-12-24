@@ -243,17 +243,10 @@ ng build --configuration production
 
 ### 6. Docker (tùy chọn)
 
-```dockerfile
-FROM node:20-alpine AS build
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build:prod
-
-FROM nginx:alpine
-COPY --from=build /app/dist/identity-mfe /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+```bash
+npm run build:prod
+docker build -t identity-mfe -f Dockerfile --build-context src=. dist/identity-mfe/browser
+docker run -p 8080:8080 identity-mfe
 ```
 
 ---

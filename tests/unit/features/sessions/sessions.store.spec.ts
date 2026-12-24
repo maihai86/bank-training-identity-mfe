@@ -9,17 +9,21 @@ const MOCK_SESSIONS: ActiveSession[] = [
   {
     id: 'sess-1',
     deviceName: 'Chrome on Windows',
+    browserInfo: 'Chrome 120',
+    startedAt: '2026-04-07T08:00:00Z',
     ipAddress: '192.168.1.1',
     location: 'Ho Chi Minh City, VN',
-    lastActivity: '2026-04-07T09:00:00Z',
+    lastActivityAt: '2026-04-07T09:00:00Z',
     isCurrent: true,
   },
   {
     id: 'sess-2',
     deviceName: 'Safari on iPhone',
+    browserInfo: 'Safari 17',
+    startedAt: '2026-04-06T17:00:00Z',
     ipAddress: '10.0.0.5',
     location: 'Hanoi, VN',
-    lastActivity: '2026-04-06T18:00:00Z',
+    lastActivityAt: '2026-04-06T18:00:00Z',
     isCurrent: false,
   },
 ];

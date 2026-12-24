@@ -22,7 +22,7 @@ describe('RegistrationStore', () => {
         TokenStore,
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
       ],
     });
 

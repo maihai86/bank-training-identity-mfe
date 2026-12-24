@@ -9,17 +9,17 @@ const MOCK_DEVICES: TrustedDevice[] = [
   {
     id: 'dev-1',
     name: 'Chrome on Windows',
-    browser: 'Chrome',
-    os: 'Windows 10',
-    lastSeen: '2026-04-06T10:00:00Z',
+    browserInfo: 'Chrome on Windows 10',
+    ipAddress: '192.168.1.1',
+    lastUsedAt: '2026-04-06T10:00:00Z',
     isCurrent: true,
   },
   {
     id: 'dev-2',
     name: 'Safari on iPhone',
-    browser: 'Safari',
-    os: 'iOS 17',
-    lastSeen: '2026-04-05T08:30:00Z',
+    browserInfo: 'Safari on iOS 17',
+    ipAddress: '10.0.0.5',
+    lastUsedAt: '2026-04-05T08:30:00Z',
     isCurrent: false,
   },
 ];

@@ -5,7 +5,6 @@ import { pipe, switchMap, tap } from 'rxjs';
 import { tapResponse } from '@ngrx/operators';
 import { Router } from '@angular/router';
 import { KycApiService } from '../services/kyc.api.service';
-import { LivenessSdkService } from '../services/liveness-sdk.service';
 
 type KycStep = 'document_upload' | 'liveness' | 'review' | 'pending' | 'approved' | 'rejected';
 
@@ -47,7 +46,6 @@ export const EkycStore = signalStore(
   withMethods((
     store,
     kycApi      = inject(KycApiService),
-    livenessSDK = inject(LivenessSdkService),
     router      = inject(Router),
   ) => ({
 

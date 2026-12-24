@@ -1,4 +1,5 @@
 import { signalStore, withState, withMethods, withComputed, patchState } from '@ngrx/signals';
+import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap, tap } from 'rxjs';
@@ -6,7 +7,7 @@ import { tapResponse } from '@ngrx/operators';
 import { Router } from '@angular/router';
 import { RegistrationApiService } from '../services/registration.api.service';
 import { TokenStore } from '../../../core/auth/token.store';
-import { ApiError } from '../../../core/errors/api-error.model';
+import { ErrorHandlerService } from '../../../core/errors/error-handler.service';
 
 export interface RegistrationFormData {
   // Step 1
@@ -46,6 +47,7 @@ export const RegistrationStore = signalStore(
     registrationApi = inject(RegistrationApiService),
     tokenStore      = inject(TokenStore),
     router          = inject(Router),
+    errorHandler    = inject(ErrorHandlerService),
   ) => ({
 
     saveStep(step: number, data: Partial<RegistrationFormData>): void {
@@ -67,13 +69,14 @@ export const RegistrationStore = signalStore(
                 patchState(store, { isSubmitting: false });
                 router.navigate(['/auth/kyc']);
               },
-              error: (err: ApiError) => {
+              error: (err: HttpErrorResponse) => {
+                const errorCode = errorHandler.extractCode(err);
                 patchState(store, {
                   isSubmitting: false,
-                  errorCode: err.code,
-                  errorMessage: err.code === 'EMAIL_EXISTS'
+                  errorCode,
+                  errorMessage: errorCode === 'EMAIL_EXISTS'
                     ? 'Email này đã được sử dụng. Vui lòng đăng nhập hoặc dùng email khác.'
-                    : (err.message ?? 'Đăng ký thất bại. Vui lòng thử lại.'),
+                    : errorHandler.extractMessage(err),
                 });
               },
             })

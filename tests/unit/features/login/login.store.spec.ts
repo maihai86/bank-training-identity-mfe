@@ -4,7 +4,34 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter } from '@angular/router';
 import { LoginStore } from '../../../../src/app/features/login/store/login.store';
 import { TokenStore } from '../../../../src/app/core/auth/token.store';
+import { LoginRequest, LoginResponse } from '../../../../src/app/features/login/services/login.api.service';
 import { environment } from '../../../../src/environments/environment';
+
+// rememberDevice: true keeps the store on the trust-device prompt. Without it a successful login assigns
+// window.location.href, which reloads the Karma page and aborts the run.
+const REQUEST: LoginRequest = {
+  email: 'user@test.com',
+  password: 'Test@1234',
+  codeChallenge: 'abc',
+  codeChallengeMethod: 'S256',
+  rememberDevice: true,
+};
+
+const SUCCESS: LoginResponse = {
+  requiresMfa: false,
+  mfaToken: null,
+  accessToken: 'at',
+  refreshToken: 'rt',
+  expiresIn: 300,
+  sessionId: 'sess-1',
+};
+
+const MFA_REQUIRED: LoginResponse = {
+  ...SUCCESS,
+  requiresMfa: true,
+  mfaToken: 'mfa-tok',
+  accessToken: null,
+};
 
 describe('LoginStore', () => {
   let store: InstanceType<typeof LoginStore>;
@@ -36,33 +63,33 @@ describe('LoginStore', () => {
   });
 
   it('should set loading state on login', fakeAsync(() => {
-    store.login({ email: 'user@test.com', password: 'Test@1234', codeChallenge: 'abc' });
+    store.login(REQUEST);
 
     expect(store.isLoading()).toBe(true);
 
     const req = http.expectOne(`${environment.apiBaseUrl}/auth/login`);
-    req.flush({ status: 'SUCCESS', tokens: { accessToken: 'at', refreshToken: 'rt', expiresIn: 300 } });
+    req.flush(SUCCESS);
     tick();
 
     expect(store.isLoading()).toBe(false);
   }));
 
-  it('should transition to success phase on successful login without MFA', fakeAsync(() => {
-    store.login({ email: 'user@test.com', password: 'Test@1234', codeChallenge: 'abc' });
+  it('should store tokens and prompt to trust the device on login without MFA', fakeAsync(() => {
+    store.login(REQUEST);
 
     const req = http.expectOne(`${environment.apiBaseUrl}/auth/login`);
-    req.flush({ status: 'SUCCESS', tokens: { accessToken: 'at', refreshToken: 'rt', expiresIn: 300 } });
+    req.flush(SUCCESS);
     tick();
 
-    expect(store.phase()).toBe('success');
+    expect(store.phase()).toBe('trust_device_prompt');
     expect(tokenStore.accessToken()).toBe('at');
   }));
 
   it('should transition to mfa_pending phase when MFA is required', fakeAsync(() => {
-    store.login({ email: 'user@test.com', password: 'Test@1234', codeChallenge: 'abc' });
+    store.login(REQUEST);
 
     const req = http.expectOne(`${environment.apiBaseUrl}/auth/login`);
-    req.flush({ status: 'MFA_REQUIRED', mfaSessionToken: 'mfa-tok', mfaType: 'TOTP' });
+    req.flush(MFA_REQUIRED);
     tick();
 
     expect(store.phase()).toBe('mfa_pending');
@@ -71,7 +98,7 @@ describe('LoginStore', () => {
   }));
 
   it('should set errorMessage on login failure', fakeAsync(() => {
-    store.login({ email: 'user@test.com', password: 'wrong', codeChallenge: 'abc' });
+    store.login({ ...REQUEST, password: 'wrong' });
 
     const req = http.expectOne(`${environment.apiBaseUrl}/auth/login`);
     req.flush({ code: 'INVALID_CREDENTIALS', message: 'Invalid' }, { status: 401, statusText: 'Unauthorized' });
@@ -82,9 +109,9 @@ describe('LoginStore', () => {
   }));
 
   it('should reset to idle phase on reset()', fakeAsync(() => {
-    store.login({ email: 'u@t.com', password: 'p', codeChallenge: 'c' });
+    store.login(REQUEST);
     const req = http.expectOne(`${environment.apiBaseUrl}/auth/login`);
-    req.flush({ status: 'MFA_REQUIRED', mfaSessionToken: 't', mfaType: 'TOTP' });
+    req.flush(MFA_REQUIRED);
     tick();
 
     store.reset();

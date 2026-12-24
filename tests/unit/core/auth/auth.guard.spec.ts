@@ -38,20 +38,18 @@ describe('authGuard', () => {
     expect(result).toBe(true);
   });
 
-  it('should redirect to /auth/login when no token is present', () => {
+  it('should redirect to /login when no token is present', () => {
     const result = runGuard();
     expect(result).not.toBe(true);
 
-    const urlTree = router.createUrlTree(['/auth/login']);
-    // Result should be a UrlTree pointing to login
-    expect(result.toString()).toContain('auth/login');
+    expect(result.toString()).toBe('/login?returnUrl=%2F');
   });
 
-  it('should redirect to /auth/login after tokens are cleared', () => {
+  it('should redirect to /login after tokens are cleared', () => {
     tokenStore.setTokens({ accessToken: 'at', refreshToken: 'rt', expiresIn: 300 });
     tokenStore.clearTokens();
 
     const result = runGuard();
-    expect(result.toString()).toContain('auth/login');
+    expect(result.toString()).toBe('/login?returnUrl=%2F');
   });
 });

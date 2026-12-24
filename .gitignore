@@ -6,13 +6,13 @@ out-tsc/
 *.d.ts
 *.js.map
 *.js
+!federation.config.js
 
 # Node
 node_modules/
 npm-debug.log
 yarn-error.log
 pnpm-debug.log
-package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
